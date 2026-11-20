@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jenkins-deploy-demo
+  labels:
+    app: jenkins
+    env: dev
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: jenkins
+      env: dev
+
+  template:
+    metadata:
+      labels:
+        app: jenkins
+        env: dev
+
+    spec:
+      containers:
+        - name: jenkins-container
+          image: jenkins/jenkins:lts-jdk21
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8080
+
+          volumeMounts:
+            - name: jenkins-data
+              mountPath: /var/jenkins_home
+
+      volumes:
+        - name: jenkins-data
+          persistentVolumeClaim:
+            claimName: pvc-nfs-jenkins
+
