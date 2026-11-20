@@ -1,0 +1,40 @@
+
+## first download kernel in nfs server
+sudo apt update
+sudo apt install -y nfs-kernel-server
+
+##create a shared directory and set directory permissions
+sudo mkdir -p /nfs/jenkins
+sudo chown nobody:nogroup /nfs/jenkins
+sudo chmod 777 /nfs/jenkins
+
+##configure nfs exports
+sudo nano /etc/exports
+/nfs/jenkins <KUBERNETES-EC2-PRIVATE-IP>(rw,sync,no_subtree_check,no_root_squash)
+
+##apply changes
+sudo exportfs -rav
+sudo systemctl enable --now nfs-kernel-server
+
+
+##conenction to the client server
+##install nfs client in amzn linux nfs-utils
+sudo apt update
+sudo apt install -y nfs-common
+
+
+sudo mount.nfs --version
+
+##create a mount directory 
+sudo mkdir -p /mnt/nfs
+
+##mount to nfs server
+sudo mount -t nfs4 -o vers=4 <NFS-PRIVATE-IP>:/nfs/jenkins /mnt/nfs
+
+##verify 
+df -h
+ls -la /mnt/nfs
+
+port: 2049 in the ec2 security group
+
+
