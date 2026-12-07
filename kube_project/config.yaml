@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: my-sql-config
-data:
-  MYSQL_ROOT_PASSWORD: root123
-  MYSQL_DATABASE: Employee
-  MYSQL_USER: admin
-  MYSQL_PASSWORD: admin123
