@@ -28,7 +28,7 @@ spec:
 
           envFrom:
             - configMapRef:
-                name: my-sql-data
+                name: my-sql-config
           volumeMounts:
             - name: mysql-data
               mountPath: /var/lib/mysql
