@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mysql-backup-job
+spec:
+  template:
+    spec:
+      containers:
+        - name: mysql-container
+          image: mysql:26.10
+          args:
+            - /bin/sh
+            - -c
+            - mysqldump -hmysql-db-svc -uroot -proot123 --all-databases > /var/tmp/mysql_full_backup.sql
+          volumeMounts:
+            - name: db-backup
+              mountPath: /var/tmp
+      volumes:
+        - name: db-backup
+          hostPath:
+            path: /var/tmp/db_backups
+            type: DirectoryOrCreate
+      restartPolicy: Never
