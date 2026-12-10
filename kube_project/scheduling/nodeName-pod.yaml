@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+  labels:
+    env: prod
+    app: nginx
+spec:
+  nodeName: tws-kind-cluster-worker2
+  containers:
+    - name: nginx-container
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+      volumeMounts:
+        - name: shared-data
+          mountPath: /usr/share/www/
+  volumes:
+    - name: shared-data
+      emptyDir: {}

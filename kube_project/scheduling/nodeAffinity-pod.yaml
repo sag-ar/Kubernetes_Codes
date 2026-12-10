@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deploy
+  labels:
+    env: prod
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      env: prod
+      app: nginx
+  template:
+    metadata:
+      labels:
+        env: prod
+        app: nginx
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: env
+                    operator: In
+                    values:
+                      - prod
+                      - stg
+      containers:
+        - name: nginx-container
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: shared-data
+              mountPath: /usr/share/www
+      volumes:
+        - name: shared-data
+          emptyDir: {} 
+
